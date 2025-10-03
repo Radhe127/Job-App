@@ -1,0 +1,118 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Job List</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+      width: 420px;
+      max-width: 95vw;
+    }
+    h1 {
+      text-align: center;
+      color: #191654;
+      margin-bottom: 1.5rem;
+    }
+    .add-btn {
+      display: block;
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(90deg, #43c6ac 0%, #191654 100%);
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: background 0.2s;
+    }
+    .add-btn:hover {
+      background: linear-gradient(90deg, #191654 0%, #43c6ac 100%);
+    }
+    .job-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .job-item {
+      background: #f8fffa;
+      border: 1px solid #43c6ac;
+      border-radius: 0.7rem;
+      margin-bottom: 1.1rem;
+      padding: 1.1rem 1rem 0.7rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 2px 8px 0 rgba(67, 198, 172, 0.07);
+    }
+    .job-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #191654;
+    }
+    .job-actions {
+      display: flex;
+      gap: 0.7rem;
+    }
+    .action-btn {
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 0.4rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      background: #43c6ac;
+      transition: background 0.2s;
+    }
+    .action-btn.edit {
+      background: #191654;
+    }
+    .action-btn.delete {
+      background: #e74c3c;
+    }
+    .action-btn.edit:hover {
+      background: #43c6ac;
+    }
+    .action-btn.delete:hover {
+      background: #c0392b;
+    }
+    .empty-msg {
+      text-align: center;
+      color: #aaa;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Job List</h1>
+    <a href="/add" class="add-btn">+ Add Job</a>
+    <ul class="job-list">
+      <li th:each="job : ${jobs}" class="job-item">
+        <span class="job-title" th:text="${job.title}"></span>
+        <span th:text="${job.description}" style="color:#555; font-size:0.98rem;"></span>
+        <div class="job-actions">
+          <a th:href="@{'/edit/' + ${job.id}}" class="action-btn edit">Edit</a>
+          <a th:href="@{'/delete/' + ${job.id}}" class="action-btn delete">Delete</a>
+        </div>
+      </li>
+    </ul>
+    <div th:if="${#lists.isEmpty(jobs)}" class="empty-msg">No jobs found. Add your first job!</div>
+  </div>
+</body>
+</html>

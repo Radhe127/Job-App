@@ -1,0 +1,47 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Saved</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .message-container {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            width: 350px;
+            max-width: 90vw;
+            text-align: center;
+        }
+        h2 {
+            color: #43c6ac;
+            margin-bottom: 1.2rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 1.2rem;
+            color: #191654;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #43c6ac;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <h2>Job Saved Successfully!</h2>
+        <p>Your job post has been added to the list.</p>
+        <a href="/" class="back-link">&larr; Back to Job List</a>
+    </div>
+</body>
+</html>
